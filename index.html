@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Creative — Live Feature Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="header-tag">Live Feature</span>
+        <h1 class="header-title">Animated Creative Dashboard</h1>
+        <p class="header-sub">Brands · Publishers · CTR Performance · Batch Status</p>
+      </div>
+      <div class="view-toggle" role="group" aria-label="Dashboard view">
+        <button class="vbtn active" id="btn-ceo" onclick="switchView('ceo')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          CEO view
+        </button>
+        <button class="vbtn" id="btn-new" onclick="switchView('new')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Learn how it works
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════ CEO VIEW -->
+  <main id="ceo-view" class="view active">
+    <div class="container">
+
+      <section class="metrics-row">
+        <div class="mcard">
+          <div class="mcard-label">Creatives live</div>
+          <div class="mcard-value">6</div>
+          <div class="mcard-sub neutral">3 batches complete</div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-label">Publishers</div>
+          <div class="mcard-value">3</div>
+          <div class="mcard-sub neutral">Redbrick · Shift · Avast</div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-label">Brands</div>
+          <div class="mcard-value">2</div>
+          <div class="mcard-sub neutral">Amazon · Walmart</div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-label">Next go-live</div>
+          <div class="mcard-value date-val">14 May</div>
+          <div class="mcard-sub warning">Batch 3 — animated</div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-label">Best CTR uplift</div>
+          <div class="mcard-value positive">+15.7%</div>
+          <div class="mcard-sub positive">Avast · Walmart (Batch 0)</div>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">Batch 0 CTR uplift <span class="badge badge-done">28 Mar 2026</span></h2>
+            <p class="card-desc">CTR % change after go-live vs before. Positive = creative improved engagement.</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Positive</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#D85A30"></span>Negative</span>
+          </div>
+          <div class="chart-wrap" style="height:200px"><canvas id="b0chart" role="img" aria-label="Batch 0 CTR change by publisher and brand">CTR changes: Avast Amazon +5.53%, Redbrick Amazon +0.81%, Shift Amazon +2.26%, Avast Walmart +15.70%, Redbrick Walmart -2.51%, Shift Walmart +11.37%</canvas></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">Batch 1 CTR pre vs post <span class="badge badge-done">14 Apr 2026</span></h2>
+            <p class="card-desc">Compare click-through rate in the 13 days before and after go-live.</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#185FA5"></span>Pre-launch</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#85B7EB"></span>Post-launch</span>
+          </div>
+          <div class="chart-wrap" style="height:200px"><canvas id="b1chart" role="img" aria-label="Batch 1 CTR pre and post launch">CTR comparison pre vs post launch by publisher and brand</canvas></div>
+        </div>
+      </section>
+
+      <div class="card chart-card" style="margin-bottom:1.5rem">
+        <div class="card-header">
+          <h2 class="card-title">Impressions change post-launch — Batch 1 <span class="badge">%</span></h2>
+          <p class="card-desc">Volume growth shows reach expanded on Shift, but higher impressions alone don't confirm better engagement.</p>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Growth</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#D85A30"></span>Decline</span>
+        </div>
+        <div class="chart-wrap" style="height:140px"><canvas id="impsChart" role="img" aria-label="Batch 1 impressions percentage change">Impressions change: OneNews Amazon -0.23%, Shift Amazon +4.64%, OneNews Walmart -0.11%, Shift Walmart +9.03%</canvas></div>
+      </div>
+
+      <div class="card takeaways-card">
+        <h2 class="card-title" style="margin-bottom:1rem">Key takeaways</h2>
+        <div class="insight-list">
+          <div class="insight">
+            <span class="insight-dot green"></span>
+            <div>
+              <p class="insight-text">Batch 0 strongest signal — Walmart on Avast <strong>+15.7% CTR</strong>, Shift <strong>+11.4%</strong>. Feature works best with Walmart brand.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <span class="insight-dot amber"></span>
+            <div>
+              <p class="insight-text">Batch 1 volume grew (+9% impressions on Shift/Walmart) but CTR stayed flat. Clicks scaled with inventory, not engagement quality.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <span class="insight-dot blue"></span>
+            <div>
+              <p class="insight-text">Batch 3 animated creatives go live <strong>14 May</strong>. Animated format expected to improve CTR — pending CEO approval by 13 May.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════ NEW USER VIEW -->
+  <main id="new-view" class="view">
+    <div class="container">
+
+      <section class="explainer-section">
+        <div class="section-label">
+          <span class="section-num">01</span>
+          <div>
+            <h2 class="section-title">What is this feature?</h2>
+            <p class="section-desc">Live Creative places real brand advertisements — animated or static — as tiles inside publisher pages. Each creative is tracked via a unique Sub ID embedded in its click URL, so we know exactly which creative drove each click.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="info-title">Brands</h3>
+            <p class="info-body">Amazon · Walmart. Real brand logos placed as animated or static tile ads on publisher pages.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 class="info-title">Publishers</h3>
+            <p class="info-body">Redbrick (OneNews) · Shift · Avast. Websites where brand creatives appear as tile placements.</p>
+          </div>
+          <div class="info-card highlight-card">
+            <div class="info-icon blue-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <p class="highlight-eyebrow">Primary metric</p>
+            <h3 class="info-title">Sub ID tracking</h3>
+            <p class="info-body">Each creative's name is hardcoded into its click URL as a Sub ID. When a user clicks, the system records which creative it was — giving us per-creative performance data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section">
+        <div class="section-label">
+          <span class="section-num">02</span>
+          <div>
+            <h2 class="section-title">How does Sub ID tracking work?</h2>
+            <p class="section-desc">Sub ID is a lightweight attribution system — one unique string per creative, hardcoded at setup, recorded on every click.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:1rem">
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div><p class="flow-title">Creative is named</p><p class="flow-body">e.g. <code>walmart_48x48_circle</code>. This name is hardcoded as the Sub ID in the click URL at setup time.</p></div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div><p class="flow-title">User clicks the ad</p><p class="flow-body">The click URL fires: <code>...?sub_id=walmart_48x48_circle</code></p></div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div><p class="flow-title">System records it</p><p class="flow-body">Sub ID, publisher, timestamp, and geo are all logged. Data rolls up into CTR per creative.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="card code-card">
+          <p class="code-label">Example click URL structure</p>
+          <pre class="code-block">https://publisher.com/click
+  ?sub_id=<span class="code-highlight">walmart_48x48_circle</span>
+  &publisher=shift
+  &geo=US</pre>
+          <p class="code-note">The Sub ID is stable — every click from this creative always carries the same value, making data clean and easy to aggregate across batches.</p>
+        </div>
+      </section>
+
+      <section class="explainer-section">
+        <div class="section-label">
+          <span class="section-num">03</span>
+          <div>
+            <h2 class="section-title">What do we measure and why?</h2>
+            <p class="section-desc">Each batch runs as an A/B test — comparing performance before go-live (pre-launch) vs after (post-launch). CTR is the primary signal.</p>
+          </div>
+        </div>
+        <div class="metrics-explain-grid">
+          <div class="card metric-explain">
+            <p class="metric-eyebrow">Impressions</p>
+            <h3 class="metric-explain-title">How many times shown?</h3>
+            <p class="metric-explain-body">Every page load where the creative appeared. High impressions = high reach. But high impressions alone don't mean success.</p>
+          </div>
+          <div class="card metric-explain">
+            <p class="metric-eyebrow">Clicks</p>
+            <h3 class="metric-explain-title">How many users clicked?</h3>
+            <p class="metric-explain-body">Each click fires the Sub ID. The system logs which creative, which publisher, and when — giving us granular attribution.</p>
+          </div>
+          <div class="card metric-explain primary-metric">
+            <p class="metric-eyebrow primary-eyebrow">CTR = clicks ÷ impressions</p>
+            <h3 class="metric-explain-title">Primary metric</h3>
+            <p class="metric-explain-body">A CTR uplift means the creative genuinely improved engagement — not just that more ads ran. This is what we optimise for across every batch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section">
+        <div class="section-label">
+          <span class="section-num">04</span>
+          <div>
+            <h2 class="section-title">Batch rollout timeline</h2>
+            <p class="section-desc">4 batches total, each adding 2 new creatives. Every batch follows the same 5-step process. Batch 3 is the first animated batch.</p>
+          </div>
+        </div>
+        <div class="card timeline-card">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot done"></div>
+              <div class="tl-connector done"></div>
+              <span class="tl-badge done-badge">Done</span>
+              <p class="tl-title">Batch 0</p>
+              <p class="tl-date">28 Mar 2026</p>
+              <p class="tl-type">Static · 2 creatives</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot done"></div>
+              <div class="tl-connector done"></div>
+              <span class="tl-badge done-badge">Done</span>
+              <p class="tl-title">Batch 1</p>
+              <p class="tl-date">14 Apr 2026</p>
+              <p class="tl-type">Static · 2 creatives</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot done"></div>
+              <div class="tl-connector done"></div>
+              <span class="tl-badge done-badge">Done</span>
+              <p class="tl-title">Batch 2</p>
+              <p class="tl-date">7 May 2026</p>
+              <p class="tl-type">Static · 2 creatives</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot pending"></div>
+              <div class="tl-connector pending"></div>
+              <span class="tl-badge pending-badge">Pending</span>
+              <p class="tl-title">Batch 3</p>
+              <p class="tl-date">14 May 2026</p>
+              <p class="tl-type">Animated · 2 creatives</p>
+            </div>
+          </div>
+          <div class="timeline-footer">
+            <span>6 creatives live (Batches 0–2)</span>
+            <span>3 publishers — Redbrick, Shift, Avast</span>
+            <span>2 brands — Amazon, Walmart</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section">
+        <div class="section-label">
+          <span class="section-num">05</span>
+          <div>
+            <h2 class="section-title">How a batch goes live — 5 steps</h2>
+            <p class="section-desc">Every batch follows the same process, from receiving creatives from the design team to verifying that clicks are being tracked correctly.</p>
+          </div>
+        </div>
+        <div class="card steps-card">
+          <div class="step">
+            <div class="step-icon icon-amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div>
+              <p class="step-title">Step 1 — receive creatives</p>
+              <p class="step-body">Creative team delivers brand artwork. Each creative is named so it maps to a specific Sub ID (e.g. <code>amazon_192x192_circle</code>).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-icon icon-amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <p class="step-title">Step 2 — CEO (Lavin) approval</p>
+              <p class="step-body">Hard gate. No creative goes live without sign-off. Product submits creatives with Sub ID context for review.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-icon icon-blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div>
+              <p class="step-title">Step 3 — dev enables Sub ID + round-robin</p>
+              <p class="step-body">Sub ID is hardcoded into each click URL. Round-robin (brand shuffling) logic is enabled so creatives rotate evenly across the placement.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-icon icon-green">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+            </div>
+            <div>
+              <p class="step-title">Step 4 — go live on publishers</p>
+              <p class="step-body">Creatives deploy to publisher placements. The moment a user clicks, the Sub ID fires and the system records the event.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-icon icon-green">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <p class="step-title">Step 5 — verify Sub ID capture</p>
+              <p class="step-body">QA confirms Sub IDs are correctly recorded for all publishers and creatives. Day 12 analysis compares CTR pre vs post-launch.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section">
+        <div class="section-label">
+          <span class="section-num">06</span>
+          <div>
+            <h2 class="section-title">Results — Batch 0 (28 Mar 2026)</h2>
+            <p class="section-desc">First ever go-live. 3-day test window. Walmart brand showed the strongest CTR uplift — particularly on Avast (+15.7%) and Shift (+11.4%).</p>
+          </div>
+        </div>
+        <div class="results-grid">
+          <div class="result-stat positive-stat"><p class="rs-label">Avast · Walmart</p><p class="rs-val">+15.7%</p><p class="rs-sub">Best result</p></div>
+          <div class="result-stat positive-stat"><p class="rs-label">Shift · Walmart</p><p class="rs-val">+11.4%</p><p class="rs-sub">Strong lift</p></div>
+          <div class="result-stat positive-stat"><p class="rs-label">Avast · Amazon</p><p class="rs-val">+5.5%</p><p class="rs-sub">Positive signal</p></div>
+          <div class="result-stat negative-stat"><p class="rs-label">Redbrick · Walmart</p><p class="rs-val">−2.5%</p><p class="rs-sub">Slight drop</p></div>
+        </div>
+        <div class="card chart-card">
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Positive CTR change</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#D85A30"></span>Negative CTR change</span>
+          </div>
+          <div class="chart-wrap" style="height:200px"><canvas id="b0chart2" role="img" aria-label="Batch 0 CTR change breakdown">CTR changes Batch 0 by publisher and brand</canvas></div>
+        </div>
+      </section>
+
+      <section class="explainer-section">
+        <div class="section-label">
+          <span class="section-num">07</span>
+          <div>
+            <h2 class="section-title">Results — Batch 1 (14 Apr 2026)</h2>
+            <p class="section-desc">13-day test window. Shift grew impressions massively but CTR stayed flat — volume-driven growth only. OneNews Walmart was the only positive CTR signal.</p>
+          </div>
+        </div>
+        <div class="card insight-card" style="margin-bottom:1rem">
+          <div class="insight-list">
+            <div class="insight"><span class="insight-dot green"></span><p class="insight-text">OneNews Walmart: only publisher+brand with positive CTR (+0.76%). Impressions flat but clicks nudged up — genuine engagement signal.</p></div>
+            <div class="insight"><span class="insight-dot red"></span><p class="insight-text">Shift impressions grew (+4.6% Amazon, +9% Walmart) but CTR slipped. More ads shown does not mean better engagement quality.</p></div>
+            <div class="insight"><span class="insight-dot amber"></span><p class="insight-text">Conclusion: no clear CTR uplift from static Batch 1. Animated creatives in Batch 3 are the next hypothesis to test.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section">
+        <div class="section-label">
+          <span class="section-num">08</span>
+          <div>
+            <h2 class="section-title">What's next — Batch 3 (animated)</h2>
+            <p class="section-desc">First animated creative batch. Go-live 14 May 2026. Animated format is the next hypothesis — expected to improve CTR based on Batch 0 signals.</p>
+          </div>
+        </div>
+        <div class="card next-steps-card">
+          <div class="next-step">
+            <span class="next-badge amber-badge">Tue 12 May</span>
+            <div><p class="step-title">Receive animated creatives</p><p class="step-body">Creative team delivers 2 animated files. Product runs internal QA and Sub ID mapping check.</p></div>
+          </div>
+          <div class="next-step">
+            <span class="next-badge amber-badge">Tue–Wed</span>
+            <div><p class="step-title">CEO Lavin approval</p><p class="step-body">Hard gate before go-live. No animated creative goes live without sign-off.</p></div>
+          </div>
+          <div class="next-step">
+            <span class="next-badge green-badge">Thu 14 May</span>
+            <div><p class="step-title">Go live on 2 publishers</p><p class="step-body">Sub ID fires on first click. System records which animated creative drove each engagement.</p></div>
+          </div>
+          <div class="next-step">
+            <span class="next-badge blue-badge">~26 May</span>
+            <div><p class="step-title">Day 12 analysis</p><p class="step-body">Compare CTR pre vs post-launch for animated creatives. Key question: does animation improve CTR over static?</p></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Live Creative — Animated tiles feature</span>
+      <span>Sub ID tracking active across all batches</span>
+      <span>Updated: May 2026</span>
+    </div>
+  </footer>
+
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
